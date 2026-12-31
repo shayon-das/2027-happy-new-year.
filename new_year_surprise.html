@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Surprise ✨</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;
+font-family:system-ui,Arial,sans-serif;color:#fff;text-align:center;overflow:hidden;
+background:radial-gradient(circle at top,#40206b,#100b2c 65%,#070611)}
+.card{width:min(90%,520px);padding:34px 24px;border:1px solid #ffffff38;border-radius:26px;
+background:#ffffff12;backdrop-filter:blur(12px);box-shadow:0 20px 70px #0007}
+h1{font-size:clamp(2rem,8vw,3.4rem);margin:8px 0;color:#ffe58a}
+p{font-size:1.08rem;line-height:1.6;color:#eee}
+button{border:0;border-radius:999px;padding:14px 25px;font-size:1rem;font-weight:700;
+color:#25133e;background:linear-gradient(90deg,#ffe58a,#ffb6d5);cursor:pointer;margin-top:12px}
+#message{display:none;margin-top:22px;font-size:1.2rem;color:#ffe9f5}
+.small{font-size:.8rem;color:#cfc6e8;margin-top:18px}
+.spark{position:fixed;top:-20px;font-size:20px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div style="font-size:3rem">🎆✨🎁</div>
+  <h1>Happy New Year 2027!</h1>
+  <p>A little surprise, made with lots of good wishes…</p>
+  <button id="openBtn">Open Your Surprise 💖</button>
+  <div id="message">
+    <h2>To someone special 🌟</h2>
+    <p>May this new year bring you endless smiles, beautiful memories, success, and all the happiness you deserve. Keep shining! ❤️</p>
+    <p>Here’s to a fresh start and magical moments ahead. 🥂</p>
+  </div>
+  <div class="small">Tap the button to reveal the surprise and start the music.</div>
+</main>
+<script>
+let audioCtx, playing=false;
+function startMusic(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  audioCtx=new AC();
+  const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99];
+  let i=0;
+  function note(){
+    if(!playing)return;
+    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type='sine'; osc.frequency.value=notes[i%notes.length];
+    gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.03);
+    gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.42);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start();osc.stop(audioCtx.currentTime+.45);
+    i++;setTimeout(note,480);
+  }
+  note();
+}
+document.getElementById('openBtn').addEventListener('click',async()=>{
+  document.getElementById('message').style.display='block';
+  document.getElementById('openBtn').textContent='Surprise Opened ❤️';
+  if(!playing){playing=true;startMusic();}
+  const symbols=['✨','💖','🎉','⭐','🎊'];
+  for(let n=0;n<45;n++){
+    const s=document.createElement('span');s.className='spark';
+    s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left=Math.random()*100+'vw';s.style.animationDuration=(3+Math.random()*4)+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),7500);
+  }
+});
+</script>
+</body>
+</html>
